@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { SHOP_URL, listingUrl } from '../consts';
+
+// Listing IDs must exist in HQ data/kpi/etsy_*.json (checked by ops/blog.py check).
+const groups = [
+  {
+    title: 'For contractors and remodelers',
+    items: [
+      { id: 4615317940, name: 'BidReady Estimator Pro', text: 'Construction estimating: price library, assemblies, estimate, summary, profit panel, quick calculators, proposal, invoice and change orders.' },
+      { id: 4615319584, name: 'BidReady Estimator Starter', text: 'A simpler estimating workbook: price library, estimate, summary, proposal and invoice.' },
+      { id: 4615307422, name: 'ClearSum Bookkeeping and Tax, Contractor Edition', text: 'Tracks income, expenses and mileage per job and shows profit for every job plus Schedule C-style totals.' },
+    ],
+  },
+  {
+    title: 'For service businesses',
+    items: [
+      { id: 4617092293, name: 'Cleaning Business Tracker', text: 'Schedules recurring clients, logs jobs, tracks unpaid invoices and shows profit and dollars per hour.' },
+      { id: 4617093043, name: 'Lawn Care Business Tracker', text: 'Schedules recurring clients, logs jobs, tracks unpaid invoices and shows profit and dollars per hour.' },
+      { id: 4617764668, name: 'Pressure Washing Business Tracker', text: 'Schedules clients, logs jobs, quotes new work, tracks unpaid invoices and shows profit.' },
+      { id: 4617755141, name: 'Car Detailing Business Tracker', text: 'Schedules repeat clients, logs jobs, tracks unpaid invoices and shows profit and dollars per hour.' },
+      { id: 4617754747, name: 'Pet Sitting and Dog Walking Business Tracker', text: 'Schedules regular clients, logs visits, tracks unpaid invoices and shows profit and dollars per hour.' },
+      { id: 4617757197, name: 'Dog Grooming Business Tracker', text: 'Schedules rebooking clients, logs appointments, tracks unpaid invoices and shows profit and dollars per hour.' },
+    ],
+  },
+  {
+    title: 'Bookkeeping, rentals and money',
+    items: [
+      { id: 4615293213, name: 'ClearSum Bookkeeping and Tax', text: 'Logs income, expenses and mileage and organizes them into Schedule C-style totals and a profit and loss report.' },
+      { id: 4616380914, name: 'Landlord Rental Property Tracker', text: 'Tracks tenants, rent payments, late rent, expenses and cash flow for each property, with Schedule E-style totals.' },
+      { id: 4614936142, name: 'Rental Host Profit Tracker', text: 'Tracks Airbnb and VRBO bookings, payouts, cleaning fees and expenses, and shows real profit and occupancy.' },
+      { id: 4615309044, name: 'ClearSum Money Dashboard', text: 'A personal budget with a debt snowball or avalanche payoff plan, savings goals and net worth.' },
+    ],
+  },
+];
+---
+<Base title="Tools" description="Spreadsheet tools for contractors, service businesses and bookkeeping. Excel and Google Sheets, no macros. Built by a civil engineer.">
+  <div class="wrap page">
+    <h1>Tools</h1>
+    <p class="lead">
+      Spreadsheets for estimating, tracking jobs and keeping the books. Every file works in Excel and Google
+      Sheets, with no macros. They are sold as digital downloads on Etsy.
+    </p>
+    {groups.map((g) => (
+      <section class="tool-group">
+        <h2>{g.title}</h2>
+        <ul class="tool-list">
+          {g.items.map((t) => (
+            <li>
+              <a href={listingUrl(t.id)}>{t.name}</a>
+              <span>{t.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p style="margin-top:2.5rem"><a class="button" href={SHOP_URL}>See every tool in the Etsy shop</a></p>
+  </div>
+</Base>

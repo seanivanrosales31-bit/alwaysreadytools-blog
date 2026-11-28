@@ -1,0 +1,26 @@
+{
+  "profit.png": {
+    "sha256": "7f76809acadda5e125ec1875061e8a1ac0b166f8eaebfbeaf052c9a3fd9dfd4c",
+    "workbook": "BidReady_Pro_v1.0.xlsx",
+    "sheet": "Profit Panel",
+    "range": "A2:B30",
+    "rendered": "2026-11-28",
+    "note": "Rendered by ops/blog.py shots from a fresh build of the real workbook (sample data)."
+  },
+  "slab.png": {
+    "sha256": "6bcd63e2cc45ff5ae8ebb8ccba93483c6a1302e778a37a61e00f021977969b1d",
+    "workbook": "BidReady_Pro_v1.0.xlsx",
+    "sheet": "Quick Calcs",
+    "range": "A5:C12",
+    "rendered": "2026-11-28",
+    "note": "Rendered by ops/blog.py shots from a fresh build of the real workbook (sample data)."
+  },
+  "footing.png": {
+    "sha256": "4b95904f8f7b94c6596d55e0a04d60495acda5f965c6015fa73d74189df54303",
+    "workbook": "BidReady_Pro_v1.0.xlsx",
+    "sheet": "Quick Calcs",
+    "range": "A14:C28",
+    "rendered": "2026-11-28",
+    "note": "Rendered by ops/blog.py shots from a fresh build of the real workbook (sample data)."
+  }
+}

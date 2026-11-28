@@ -1,0 +1,101 @@
+---
+import '@fontsource-variable/public-sans';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import { SITE_NAME, SITE_DESCRIPTION, url } from '../consts';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string; // absolute or site-relative URL of the social image
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];
+  published?: Date;
+  modified?: Date;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  image,
+  imageAlt = 'AlwaysReadyTools',
+  type = 'website',
+  jsonld = [],
+  published,
+  modified,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image ?? url('/og-default.png'), Astro.site).href;
+const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: url('/'), label: 'Articles' },
+  { href: url('/tools/'), label: 'Tools' },
+  { href: url('/about/'), label: 'About' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={new URL(url('/rss.xml'), Astro.site).href} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#1F3A5F" />
+
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_US" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={url('/')} aria-label="AlwaysReadyTools home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#1F3A5F"/><path d="M8 10h16M8 16h11M8 22h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 22.2l2.2 2.2 4-4.6" stroke="#9FB6D3" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {SITE_NAME}
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path === n.href || (n.label === 'Articles' && path.includes('/posts/')) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>AlwaysReadyTools. Spreadsheet tools built by a civil engineer.</p>
+        <nav aria-label="Footer">
+          <a href={url('/tools/')}>Tools</a>
+          <a href={url('/about/')}>About</a>
+          <a href={url('/contact/')}>Contact</a>
+          <a href={url('/privacy/')}>Privacy</a>
+          <a href={url('/rss.xml')}>RSS</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
