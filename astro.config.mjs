@@ -12,7 +12,7 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', inlineStylesheets: 'always' }, // no render-blocking CSS request
   integrations: [sitemap()],
   markdown: {
     remarkPlugins: [remarkCalc],

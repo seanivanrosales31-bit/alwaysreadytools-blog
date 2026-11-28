@@ -1,7 +1,7 @@
 ---
-import '@fontsource-variable/public-sans';
-import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
+import sansFont from '../assets/fonts/public-sans-latin-wght-normal.woff2?url';
+import serifFont from '../assets/fonts/source-serif-4-latin-wght-normal.woff2?url';
 import { SITE_NAME, SITE_DESCRIPTION, url } from '../consts';
 
 interface Props {
@@ -43,6 +43,8 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
