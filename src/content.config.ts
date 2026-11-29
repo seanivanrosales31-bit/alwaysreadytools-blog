@@ -18,6 +18,13 @@ const posts = defineCollection({
       source: z.object({ workbook: z.string(), sheet: z.string() }), // where the worked example comes from
       image: image(), // social / hero image: an original screenshot
       imageAlt: z.string(),
+      // quick answer box at the top of the post (and the key number on the home page card)
+      answer: z
+        .object({
+          for: z.string(), // the case the figures are for, e.g. "20 x 20 ft slab, 4 in thick"
+          figures: z.array(z.object({ label: z.string(), value: z.string() })).min(1).max(4),
+        })
+        .optional(),
       faq: z.array(z.object({ q: z.string(), a: z.string() })),
       draft: z.boolean().default(false),
     }),

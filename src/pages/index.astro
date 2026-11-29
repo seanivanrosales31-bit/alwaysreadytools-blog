@@ -1,13 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE, SHOP_URL, url } from '../consts';
+import { renderCalculator } from '../lib/calculators.mjs';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const home = new URL(url('/'), Astro.site).href;
+const converter = renderCalculator('convert', { id: 'hero-convert', heading: false });
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -27,25 +30,45 @@ const jsonld = [
 ];
 ---
 <Base title={SITE_NAME} description={SITE_DESCRIPTION} jsonld={jsonld}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>{SITE_TAGLINE}</h1>
+        <p class="lead">
+          Each guide answers one question with a full worked example: the formula, the numbers put in, and the
+          answer, with screenshots from our own spreadsheets so you can check every step.
+        </p>
+      </div>
+      <div class="hero-sheet">
+        <p class="hero-sheet-title">Try it: is your markup the margin you think?</p>
+        <Fragment set:html={converter} />
+        <p class="hero-sheet-foot">A 20% markup is not a 20% margin. <a href={url('/posts/markup-vs-margin-price-a-remodel/')}>See why, worked out on a real job</a>.</p>
+      </div>
+    </div>
+  </section>
   <div class="wrap">
-    <section class="intro">
-      <h1>{SITE_TAGLINE}</h1>
-      <p class="lead">
-        Each guide answers one question with a full worked example: the formula, the numbers put in, and the
-        answer, with screenshots from our own spreadsheets so you can check every step.
-      </p>
-    </section>
     <h2 class="section-title">Latest articles</h2>
     {posts.length === 0 ? (
       <p class="empty">The first article is on its way.</p>
     ) : (
-      <ul class="posts">
-        {posts.map((p) => (
-          <li>
+      <ul class="cards">
+        {posts.map((p, i) => (
+          <li class:list={['card', { 'card-wide': i === 0 }]}>
             <a href={url(`/posts/${p.id}/`)}>
-              <h2>{p.data.title}</h2>
-              <p>{p.data.description}</p>
-              <span class="meta"><time datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time></span>
+              <div class="card-img">
+                <Image src={p.data.image} alt="" width={720} loading={i === 0 ? 'eager' : 'lazy'} />
+              </div>
+              <div class="card-body">
+                {p.data.answer && (
+                  <span class="card-fig">
+                    <strong>{p.data.answer.figures[0].value}</strong>
+                    <span>{p.data.answer.figures[0].label}</span>
+                  </span>
+                )}
+                <h3 class="card-title">{p.data.title}</h3>
+                <span class="card-desc">{p.data.description}</span>
+                <span class="meta"><time datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time></span>
+              </div>
             </a>
           </li>
         ))}
@@ -53,3 +76,6 @@ const jsonld = [
     )}
   </div>
 </Base>
+<script>
+  import '../scripts/live.js';
+</script>

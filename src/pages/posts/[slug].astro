@@ -18,6 +18,8 @@ const home = new URL(url('/'), Astro.site).href;
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const words = post.body ? post.body.split(/\s+/).filter(Boolean).length : 0;
 const minutes = Math.max(1, Math.round(words / 230));
+const calcName = post.body?.match(/^```calculator\s*\n\s*(\w+)/m)?.[1];
+const hasCalc = Boolean(calcName);
 
 const jsonld = [
   {
@@ -61,6 +63,7 @@ const jsonld = [
   published={d.pubDate}
   modified={d.updated}
 >
+  <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
     <article class="article">
       <header class="article-head">
@@ -72,6 +75,23 @@ const jsonld = [
           , {minutes} min read
         </p>
       </header>
+      {d.answer && (
+        <section class="answer" aria-labelledby="answer-title">
+          <p class="answer-head">
+            <span id="answer-title">The short answer</span>
+            <span class="answer-for">{d.answer.for}</span>
+          </p>
+          <dl class="answer-figs">
+            {d.answer.figures.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {hasCalc && <a class="answer-try" href={`#try-${calcName}`}>Try it with your own numbers</a>}
+        </section>
+      )}
       <div class="prose">
         <Content />
       </div>
@@ -95,3 +115,6 @@ const jsonld = [
     </article>
   </div>
 </Base>
+<script>
+  import '../../scripts/live.js';
+</script>

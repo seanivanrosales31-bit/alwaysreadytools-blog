@@ -10,6 +10,15 @@ source:
   sheet: Quick Calcs
 image: ../../assets/shots/pro/slab.png
 imageAlt: "Concrete slab calculator in BidReady Estimator Pro: 20 ft by 20 ft, 4 in thick, 5% waste, 4.94 cubic yards, order 5.25 cubic yards or 234 bags."
+answer:
+  for: "20 x 20 ft slab, 4 in thick, 5% waste"
+  figures:
+    - label: "Concrete needed"
+      value: "4.94 cu yd"
+    - label: "Order"
+      value: "5.25 cu yd"
+    - label: "Or 80-lb bags"
+      value: "234"
 faq:
   - q: "How many cubic yards of concrete do I need for a 20x20 slab?"
     a: "At 4 inches thick, a 20 ft by 20 ft slab is 133.33 cubic feet, which is 4.94 cubic yards. With 5% extra for waste, order 5.25 cubic yards. At 5 inches it is 6.17 cubic yards (order 6.5), and at 6 inches it is 7.41 cubic yards (order 8)."
@@ -31,6 +40,11 @@ Concrete is sold by volume, so the job is to find the volume of the slab:
 
 - **Volume in cubic feet** = length (ft) × width (ft) × thickness (ft)
 - **Volume in cubic yards** = cubic feet ÷ 27
+
+```diagram
+slab: 20 ft | 20 ft | 4 in | 4.94 cu yd
+caption: The slab in the example. Not to scale: the thickness is drawn much thicker than it is.
+```
 
 Two things trip people up. First, slab thickness is given in inches, so divide it by 12 before you multiply. Second, a cubic yard is 3 ft × 3 ft × 3 ft, which is 27 cubic feet, not 9. Mixing up square yards and cubic yards is the most common reason an order comes up short.
 
@@ -70,6 +84,14 @@ Here is the same calculation in the workbook. The yellow cells are inputs; the g
 
 ![Concrete slab calculator in BidReady Estimator Pro showing a 20 by 20 ft slab, 4 in thick, 5% waste: 4.94 cubic yards, order 5.25 cubic yards, or 234 80-lb bags](../../assets/shots/pro/slab.png)
 *Quick Calcs sheet, BidReady Estimator Pro (sample file).*
+
+## Try it with your own slab
+
+Change any yellow cell and the answer updates. It uses the same math as the sheet above.
+
+```calculator
+slab
+```
 
 ## Other common slab sizes
 

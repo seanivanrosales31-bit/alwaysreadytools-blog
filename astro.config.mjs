@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkCalc from './src/plugins/remark-calc.mjs';
 import rehypeBase from './src/plugins/rehype-base.mjs';
+import remarkBlocks from './src/plugins/remark-blocks.mjs';
 
 const SITE = process.env.SITE_URL || 'https://seanivanrosales31-bit.github.io';
 const BASE = process.env.BASE_PATH || '/alwaysreadytools-blog';
@@ -15,7 +16,7 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' }, // no render-blocking CSS request
   integrations: [sitemap()],
   markdown: {
-    remarkPlugins: [remarkCalc],
+    remarkPlugins: [remarkCalc, remarkBlocks],
     rehypePlugins: [[rehypeBase, { base: BASE }]],
     shikiConfig: { theme: 'github-light' },
   },

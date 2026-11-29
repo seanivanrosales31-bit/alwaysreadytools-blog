@@ -1,7 +1,7 @@
 ---
 title: "Markup vs Margin: Pricing a $23,291 Remodel for 20% Profit"
 description: "A 10% markup is only a 9.09% margin. Run a $23,291 remodel through overhead, contingency and profit, and see the price that really gives a 20% margin."
-pubDate: 2026-11-28
+pubDate: 2026-11-29
 product: pro
 productName: BidReady Estimator Pro
 listing: https://www.etsy.com/listing/4615317940
@@ -10,6 +10,15 @@ source:
   sheet: Profit Panel
 image: ../../assets/shots/pro/profit.png
 imageAlt: "Profit Panel in BidReady Estimator Pro: direct cost $23,291.47, break-even $27,949.77, price $30,744.75, true margin 9.1%, price needed for a 20% margin $34,937.21."
+answer:
+  for: "$23,291.47 direct cost, 10% overhead, 10% contingency"
+  figures:
+    - label: "True margin at a 10% markup"
+      value: "9.09%"
+    - label: "Price for a 20% margin"
+      value: "$34,937.21"
+    - label: "Markup for a 20% margin"
+      value: "25%"
 faq:
   - q: "What is the difference between markup and margin?"
     a: "Markup is profit divided by cost. Margin is profit divided by price. On the same job the markup is always the bigger number. A job that cost $100 and sells for $125 has a 25% markup and a 20% margin."
@@ -100,6 +109,16 @@ Here is the same job on the sheet:
 ![Profit Panel in BidReady Estimator Pro showing direct cost $23,291.47, break-even $27,949.77, price before tax $30,744.75, profit $2,794.98, markup 10.0% and true margin 9.1%, then the price needed for a 20% margin](../../assets/shots/pro/profit.png)
 *Profit Panel, BidReady Estimator Pro (sample file). Yellow cells are inputs.*
 
+Here is the same price as a bar, next to the price that gives a 20% margin. Only the profit part changes:
+
+```diagram
+stack: Where the price goes
+row: Your price, 10% markup on break-even | Direct cost=23291.47 | Overhead=2329.15 | Contingency=2329.15 | Profit=2794.98
+row: Price for a 20% margin | Direct cost=23291.47 | Overhead=2329.15 | Contingency=2329.15 | Profit=6987.44
+marker: Break-even=27949.77
+caption: Everything left of the dashed line is cost. Same job, same costs, two prices.
+```
+
 The sheet also shows a third number that people mix up with the other two. Measured against **direct cost only**, the same price is a markup of 32.0%:
 
 ```calc
@@ -138,6 +157,14 @@ Note: 20% margin = 25% markup on break-even.
 ```
 
 The Profit Panel has a "Target margin" cell for this. Type 20% and it returns $34,937.21, the $4,192.46 difference and the 25% to enter on the Estimate sheet. It is an example target. Pick your own number, based on what your overhead and your market allow. This post does not claim that 20% is typical or good.
+
+## Try it with your own job
+
+Put in your own direct cost and percentages. The yellow cells are inputs, and the math is the same as the Profit Panel.
+
+```calculator
+price
+```
 
 ## Markup to margin, for common numbers
 
