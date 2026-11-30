@@ -22,5 +22,29 @@
     "range": "A14:C28",
     "rendered": "2026-11-28",
     "note": "Rendered by ops/blog.py shots from a fresh build of the real workbook (sample data)."
+  },
+  "estimate.png": {
+    "sha256": "9d2f71a0f50af87a39c2a004a2d5d2fb9808824e07cfd4c6ef248d4ef11080c0",
+    "workbook": "BidReady_Pro_v1.0.xlsx",
+    "sheet": "Estimate",
+    "range": "A2:L36",
+    "rendered": "2026-11-30",
+    "note": "Rendered by ops/blog.py shots from a fresh build of the real workbook (sample data)."
+  },
+  "summary.png": {
+    "sha256": "68bfaf9aa9ef16190f00f1c1dd553212bf6f1e07bc329dd86946c8fe36d27163",
+    "workbook": "BidReady_Pro_v1.0.xlsx",
+    "sheet": "Summary",
+    "range": "A2:I34",
+    "rendered": "2026-11-30",
+    "note": "Rendered by ops/blog.py shots from a fresh build of the real workbook (sample data)."
+  },
+  "sanity.png": {
+    "sha256": "60bfda8c81cf50d4ccd057154e56fba1bfc8d21e5329a1cd71ce4738c82aa6e5",
+    "workbook": "BidReady_Pro_v1.0.xlsx",
+    "sheet": "Sanity Checks",
+    "range": "A2:G24",
+    "rendered": "2026-11-30",
+    "note": "Rendered by ops/blog.py shots from a fresh build of the real workbook (sample data)."
   }
 }
